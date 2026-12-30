@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>JG Wallet workshop</title>
+<meta name="claude:search" content="Interactive workshop page for a slim metal card wallet, in English and German. Three tabs: a 3D preview with 24 engraving patterns, 11 JG logos, three versions and an exploded view; every part in 3D with dimensions and its drawing; and an order sheet with a fit calculator for measured parts.">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#161514);--stage:light-dark(#c9c4bb,#2a2826);--ink:light-dark(#1b1a18,#efece6);--mut:light-dark(#5d5850,#aaa399);--line:light-dark(#d5d0c6,#3a3734);--acc:light-dark(#8f2a20,#e2796c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;background:none;border:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}a{color:var(--acc)}
+main{max-width:1240px;margin:auto;padding:0 16px 56px}h2{font-size:24px;line-height:1.15;font-weight:600;margin:28px 0 8px}h3{font-size:16px;font-weight:600;margin:18px 0 6px}p{max-width:70ch}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:1.5px solid var(--ink);border-radius:22px;padding:0 15px;font-size:15px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--stage);position:sticky;top:0;z-index:5}.in{max-width:1240px;margin:auto;padding:14px 16px 0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}h1{font-size:clamp(26px,5vw,36px);line-height:1.05;font-weight:600;margin:0}
+.lang button{padding:0 11px;border-radius:22px;font-weight:500}.lang [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tabs button{padding:8px 6px;line-height:1.15;border-radius:10px 10px 0 0;font-weight:500}.tabs [aria-selected=true]{background:var(--ink);color:var(--bg)}
+#v{position:relative;height:min(52vh,560px);touch-action:none;overflow:hidden}#v canvas{display:block;width:100%;height:100%;cursor:grab}
+#msg{position:absolute;inset:45% 16px auto;text-align:center;max-width:none}
+#lab{position:absolute;inset:0;pointer-events:none}#lab span{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;line-height:1;font-weight:600;padding:3px 5px;border-radius:5px;background:var(--bg);color:var(--ink)}#lab .n{background:var(--acc);color:var(--bg);border-radius:12px;min-width:22px;height:22px;text-align:center;padding:5px 4px}
+.cy{display:flex;align-items:center;gap:6px;margin:4px 0 8px}.cy b{flex:1;text-align:center;font-weight:600;font-size:18px;line-height:1.15}.cy button{width:46px;height:46px;border-radius:23px;background:var(--ink);color:var(--bg);font-size:24px;padding:0 0 4px;flex:none}.cy #au{width:auto;font-size:15px;padding:0 16px}
+@media(max-width:700px){#v{height:43vh}}
+</style>
+<div class="top"><div class="in"><div class="hd"><h1>JG Wallet</h1><div class="lang"><button id="g-en">EN</button><button id="g-de">DE</button></div></div>
+<div class="tabs" role="tablist"><button role="tab" id="t-preview" data-t="tab1"></button><button role="tab" id="t-parts" data-t="tab2"></button><button role="tab" id="t-order" data-t="tab3"></button></div></div>
+<div id="v"><p id="msg">Loading model …</p><div id="lab"></div></div></div>
+<style>
+.ctl{display:grid;gap:14px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));padding:16px 0}label{display:block;font-weight:500}input[type=range]{width:100%;height:34px;accent-color:var(--acc)}
+.gr{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.gr button{border:2px solid var(--line);border-radius:11px;padding:6px 4px;font-size:13px;line-height:1.15;text-align:center}.gr svg{display:block;width:100%;max-width:78px;margin:0 auto 4px}.gr [aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.pa svg{fill:none;stroke:currentColor;stroke-width:.7}.lo svg{fill:currentColor;max-width:58px}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin:20px 0}.key b{display:block;font-size:28px;line-height:1.1;font-weight:600}
+dl{margin:0;display:grid;gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}dl div{display:flex;gap:12px;border-top:1px solid var(--line);padding:7px 0}dt{flex:none;width:26px;height:24px;border-radius:12px;background:var(--acc);color:var(--bg);text-align:center;font-weight:600;font-size:14px;line-height:24px}dd{margin:0}
+.dr{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:auto;margin:8px 0}.dr img{display:block;width:100%;min-width:900px}
+.warn{border:2px solid var(--acc);border-radius:12px;padding:12px 16px;margin:18px 0;max-width:75ch}
+.fit{display:grid;gap:10px 16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.fit input{width:100%;height:46px;font-size:18px;padding:0 10px;border:1.5px solid var(--mut);border-radius:9px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;max-width:820px}td,th{text-align:left;padding:7px 10px 7px 0;border-top:1px solid var(--line);vertical-align:top}td:last-child{font-weight:500}
+li{max-width:70ch;margin:5px 0}
+</style>
+<main>
+<section id="s-preview">
+<div class="ctl">
+<div><h3 data-t="version"></h3><div class="seg" id="var"></div></div>
+<div><h3 data-t="view"></h3><div class="seg" id="view"><button data-v="front" data-t="front"></button><button data-v="back" data-t="back"></button><button data-v="side" data-t="side"></button></div></div>
+<div><h3 data-t="show"></h3><div class="seg"><button id="o-clip" data-t="onclip"></button><button id="o-ti" data-t="ti"></button><button id="o-cards" data-t="cards"></button><button id="o-band" data-t="band"></button></div></div>
+<div><label><span data-t="explode"></span><input type="range" id="ex" min="0" max="100" value="0"></label><label id="pl"><span data-t="push"></span><input type="range" id="pu" min="0" max="100" value="0"></label></div>
+</div>
+<h2 data-t="pattern"></h2><div class="cy"><button id="pp" aria-label="Previous pattern">‹</button><b id="np"></b><button id="pn" aria-label="Next pattern">›</button><button id="au" data-t="play"></button></div><p id="pd"></p><div id="pat"></div>
+<h2 data-t="logo"></h2><div class="gr lo" id="logo"></div>
+<h2 data-t="sizes"></h2><div class="key" id="key"></div>
+</section>
+<section id="s-parts" hidden>
+<div class="ctl"><div><h3 data-t="part"></h3><div class="seg" id="part"></div></div><div><h3 data-t="version"></h3><div class="seg" id="var2"></div></div><div><h3 data-t="dims"></h3><div class="seg"><button id="o-dim" data-t="dimsz"></button><button id="o-num" data-t="nums"></button><button id="o-eng" data-t="eng"></button><button id="flip" data-t="flip"></button></div></div></div>
+<p id="ptxt"></p><dl id="feat"></dl><h2 data-t="drawing"></h2><p data-t="drawhint" style="color:var(--mut)"></p><div class="dr"><img id="dimg" alt=""></div>
+</section>
+<section id="s-order" hidden>
+<h2 data-t="choice"></h2><table><tbody id="pick"></tbody></table><div class="seg" style="margin:12px 0"><button id="copy" data-t="copy"></button></div>
+<h2 data-t="fith"></h2><p data-t="fitp"></p>
+<div class="fit"><label><span data-t="f1"></span><input id="f-t" type="number" inputmode="decimal" step="0.1" min="0.3" max="2" value="0.8"></label><label><span data-t="f2"></span><input id="f-w" type="number" inputmode="decimal" step="0.5" min="10" max="40" value="29.5"></label><label><span data-t="f3"></span><input id="f-d" type="number" inputmode="decimal" step="0.1" min="0.5" max="3" value="1.2"></label><label><span data-t="f4"></span><input id="f-l" type="number" inputmode="decimal" step="0.5" min="30" max="50" value="45"></label><label><span data-t="f5"></span><input id="f-n" type="number" inputmode="numeric" step="1" min="1" max="12" value="7"></label></div>
+<div class="scroll" style="margin-top:14px"><table><tbody id="fit"></tbody></table></div>
+<h2 data-t="bom"></h2><table><tbody id="bom"></tbody></table>
+<h2 data-t="open"></h2><ul id="open"></ul>
+<h2 data-t="files"></h2><div id="files"></div>
+</section>
+</main>
+<script src="three.min.js"></script><script src="OrbitControls.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>
